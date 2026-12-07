@@ -11,6 +11,9 @@ const CSV_COLUMNS = {
   'points': 'points',
 };
 
+// Replaces the number 1 once a season is marked complete in config.json
+const CHAMPION_BADGE = '<span class="rank-badge champion" role="img" aria-label="Champion" title="Champion"><span>C</span></span>';
+
 // Splits one CSV line. Quotes are only special at the start of a field, so both
 // Excel-style "Steve ""The Joker""" and hand-typed Steve "The Joker" work.
 function splitCsvLine(line) {
@@ -88,24 +91,25 @@ function renderHeader(config) {
   document.title = config.eventName;
 }
 
-function renderLeaderboard(players) {
+function renderLeaderboard(players, seasonComplete) {
   const tbody = document.getElementById('leaderboardBody');
   tbody.innerHTML = '';
 
   players.forEach((p, i) => {
     const rank = i + 1;
+    const champion = seasonComplete && rank === 1;
     const tr = document.createElement('tr');
     tr.dataset.rank = rank;
     tr.style.animationDelay = `${i * 45}ms`;
     tr.innerHTML = `
-      <td class="col-rank"><span class="rank-badge"><span>${rank}</span></span></td>
+      <td class="col-rank">${champion ? CHAMPION_BADGE : `<span class="rank-badge"><span>${rank}</span></span>`}</td>
       <td class="player-name">${escapeHtml(p.name)}${nicknameHtml(p)}</td>
       <td class="col-num">${p.wins}</td>
       <td class="col-num">${p.top3}</td>
       <td class="col-num">${p.top5}</td>
       <td class="col-num points-val">${p.points.toLocaleString('en-AU')}</td>
     `;
-    tr.addEventListener('click', () => openDetail(p, rank, players.length));
+    tr.addEventListener('click', () => openDetail(p, rank, players.length, champion));
     tbody.appendChild(tr);
   });
 }
@@ -118,14 +122,14 @@ function pct(n) {
   return Math.round(n * 100);
 }
 
-function openDetail(p, rank, totalPlayers) {
+function openDetail(p, rank, totalPlayers, champion) {
   const content = document.getElementById('detailContent');
   content.innerHTML = `
     <div class="detail-header">
-      <div class="detail-rank">${rank}</div>
+      ${champion ? CHAMPION_BADGE : `<div class="detail-rank">${rank}</div>`}
       <div>
         <p class="detail-name">${escapeHtml(p.name)}${nicknameHtml(p)}</p>
-        <p class="detail-sub">Rank ${rank} of ${totalPlayers}</p>
+        <p class="detail-sub">${champion ? 'Season Champion' : `Rank ${rank} of ${totalPlayers}`}</p>
       </div>
     </div>
     <div class="stat-grid">
@@ -206,7 +210,7 @@ async function loadSeason(id, config) {
   const players = withDerived(raw).sort((a, b) => b.points - a.points);
 
   renderHeaderStats(config, players);
-  renderLeaderboard(players);
+  renderLeaderboard(players, config.seasons.find(s => s.id === id).complete);
   renderSchedule(parseScheduleCsv(await scheduleRes.text()));
 }
 

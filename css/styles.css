@@ -405,6 +405,22 @@ tr[data-rank="1"] .rank-badge { --x: 28; }
 tr[data-rank="2"] .rank-badge { --x: 414; }
 tr[data-rank="3"] .rank-badge { --x: 798; }
 
+/* Champion: the same gold shield with a crown and sparkles laid over its top */
+.rank-badge.champion { --x: 28; }
+
+.rank-badge.champion::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--w) * -0.16);
+  height: calc(var(--w) * 0.44);
+  background: url('../assets/champion-crown.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0 4px rgba(247, 220, 138, 0.7));
+}
+
+.rank-badge.champion span { top: calc(var(--w) * 0.09); }
+
 .leaderboard td.player-name {
   font-weight: 600;
   font-size: clamp(17px, 2.6vh, 24px);

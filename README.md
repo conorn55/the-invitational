@@ -40,6 +40,7 @@ Game,Date,Location,Complete
 The **Season** drop-down at the left of the top bar picks a season. Each season has its own folder in `data/` holding a `players.csv` and a `schedule.csv`, and is listed under `seasons` in [`data/config.json`](data/config.json).
 
 - To change which season the page opens on, set `currentSeason` to its `id` (for example `"summer-27"`).
+- Add `"complete": true` to a season once it has finished: first place then gets the champion shield with a "C".
 - To add a season, copy a season folder, reset its numbers, and add it to `seasons`.
 
 ## Changing the title and header stats
