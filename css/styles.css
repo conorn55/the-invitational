@@ -415,14 +415,14 @@ tr[data-rank="1"] .rank-badge { --x: 28; }
 tr[data-rank="2"] .rank-badge { --x: 414; }
 tr[data-rank="3"] .rank-badge { --x: 798; }
 
-/* Champion: its own crowned shield (champ.png scaled down), sized so the laurels span the badge */
+/* Champion: its own crowned shield (champ.png scaled down), sized so the whole graphic fits inside the badge */
 .rank-badge.champion::before {
   background-image: url('../assets/champion-badge.png');
-  background-size: calc(var(--w) * 1.179) auto;
-  background-position: center calc(var(--w) * -0.068);
+  background-size: calc(var(--w) * 1.085) auto;
+  background-position: center calc(var(--w) * -0.025);
 }
 
-.rank-badge.champion span { top: calc(var(--w) * 0.08); }
+.rank-badge.champion span { top: calc(var(--w) * 0.07); }
 
 .leaderboard td.player-name {
   font-weight: 600;
