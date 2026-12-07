@@ -37,7 +37,7 @@ Game,Date,Location,Complete
 
 ## Seasons
 
-The drop-down next to the tabs picks a season. Each season has its own folder in `data/` holding a `players.csv` and a `schedule.csv`, and is listed under `seasons` in [`data/config.json`](data/config.json).
+The **Season** drop-down at the left of the top bar picks a season. Each season has its own folder in `data/` holding a `players.csv` and a `schedule.csv`, and is listed under `seasons` in [`data/config.json`](data/config.json).
 
 - To change which season the page opens on, set `currentSeason` to its `id` (for example `"summer-27"`).
 - To add a season, copy a season folder, reset its numbers, and add it to `seasons`.

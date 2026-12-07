@@ -88,6 +88,7 @@ body {
    underlined text. Generous gap keeps the pair from reading as bunched
    together in the middle of the bar. */
 .view-tabs {
+  position: relative;
   display: flex;
   justify-content: center;
   gap: 40px;
@@ -128,17 +129,29 @@ body {
   cursor: default;
 }
 
-.season-select {
-  background: var(--panel-alt);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  color: var(--gold-soft);
-  font-family: var(--font-title);
-  font-weight: 700;
+/* Pinned to the left, outside the flex flow, so the two tabs stay centred */
+.season-picker {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6f747d;
   font-size: 13px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0 10px;
-  border-radius: 6px;
+}
+
+/* No letter-spacing or uppercase: browsers size a select without them, which clipped the text.
+   The native arrow is replaced so it gets its own space. */
+.season-select {
+  appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8f98' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid #3a3e46;
+  border-radius: 4px;
+  color: #d5d8de;
+  font: inherit;
+  padding: 5px 30px 5px 10px;
   cursor: pointer;
 }
 
@@ -582,6 +595,9 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
   .leaderboard td, .leaderboard th { padding-left: 8px; padding-right: 8px; }
   .leaderboard thead th { font-size: 13px; letter-spacing: 0.1em; }
   .leaderboard td.col-rank, .leaderboard td.player-name { padding-left: 12px; }
+  /* No room beside the tabs, so the season picker takes its own line */
+  .view-tabs { flex-wrap: wrap; row-gap: 8px; }
+  .season-picker { position: static; transform: none; flex-basis: 100%; padding-left: 16px; }
 }
 
 
@@ -604,9 +620,8 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
   .board-wrap { padding: 0 12px; }
   .board-card { padding: 0 4px; }
   .bg-suit { display: none; }
-  .view-tabs { gap: 8px; }
-  .view-tab { font-size: 11px; padding: 8px 12px; }
-  .season-select { font-size: 11px; padding: 0 4px; letter-spacing: 0.08em; }
+  .view-tabs { column-gap: 16px; }
+  .view-tab { font-size: 11px; padding: 8px 16px; }
   .title-row { gap: 10px; }
   h1 { white-space: normal; }
   .header-stats { gap: 12px; }
