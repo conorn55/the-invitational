@@ -129,31 +129,41 @@ body {
   cursor: default;
 }
 
-/* Pinned to the left, outside the flex flow, so the two tabs stay centred */
+/* Sits just left of the tabs, outside the flex flow, so the two tabs stay centred.
+   Same look as a tab but smaller and without the gold fill, so it reads as secondary. */
 .season-picker {
   position: absolute;
-  left: 24px;
+  right: calc(50% + 270px);
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #6f747d;
-  font-size: 13px;
+  gap: 10px;
+  color: #8a8f98;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
 }
 
-/* No letter-spacing or uppercase: browsers size a select without them, which clipped the text.
+/* Fixed width: browsers size a select without letter-spacing, which clipped the text.
    The native arrow is replaced so it gets its own space. */
 .season-select {
   appearance: none;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8f98' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
-  border: 1px solid #3a3e46;
-  border-radius: 4px;
-  color: #d5d8de;
+  width: 13em;
+  background: var(--panel-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23d4af37' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 6px;
+  color: var(--gold-soft);
   font: inherit;
-  padding: 5px 30px 5px 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 28px 7px 12px;
   cursor: pointer;
 }
+
+.season-select:hover { border-color: var(--gold); }
 
 .leaderboard.schedule tbody tr { cursor: default; }
 .leaderboard.schedule tbody tr.complete td { text-decoration: line-through; opacity: 0.55; }
@@ -405,21 +415,14 @@ tr[data-rank="1"] .rank-badge { --x: 28; }
 tr[data-rank="2"] .rank-badge { --x: 414; }
 tr[data-rank="3"] .rank-badge { --x: 798; }
 
-/* Champion: the same gold shield with a crown and sparkles laid over its top */
-.rank-badge.champion { --x: 28; }
-
-.rank-badge.champion::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--w) * -0.16);
-  height: calc(var(--w) * 0.44);
-  background: url('../assets/champion-crown.svg') center / contain no-repeat;
-  filter: drop-shadow(0 0 4px rgba(247, 220, 138, 0.7));
+/* Champion: its own crowned shield (champ.png scaled down), sized so the laurels span the badge */
+.rank-badge.champion::before {
+  background-image: url('../assets/champion-badge.png');
+  background-size: calc(var(--w) * 1.179) auto;
+  background-position: center calc(var(--w) * -0.068);
 }
 
-.rank-badge.champion span { top: calc(var(--w) * 0.09); }
+.rank-badge.champion span { top: calc(var(--w) * 0.08); }
 
 .leaderboard td.player-name {
   font-weight: 600;
@@ -611,9 +614,12 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
   .leaderboard td, .leaderboard th { padding-left: 8px; padding-right: 8px; }
   .leaderboard thead th { font-size: 13px; letter-spacing: 0.1em; }
   .leaderboard td.col-rank, .leaderboard td.player-name { padding-left: 12px; }
-  /* No room beside the tabs, so the season picker takes its own line */
+}
+
+/* No room beside the tabs, so the season picker takes its own line, lined up with the first tab */
+@media (max-width: 1000px) {
   .view-tabs { flex-wrap: wrap; row-gap: 8px; }
-  .season-picker { position: static; transform: none; flex-basis: 100%; padding-left: 16px; }
+  .season-picker { position: static; transform: none; flex-basis: 100%; padding-left: calc(50% - 175px); }
 }
 
 
@@ -638,6 +644,7 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
   .bg-suit { display: none; }
   .view-tabs { column-gap: 16px; }
   .view-tab { font-size: 11px; padding: 8px 16px; }
+  .season-picker { padding-left: calc(50% - 135px); font-size: 10px; }
   .title-row { gap: 10px; }
   h1 { white-space: normal; }
   .header-stats { gap: 12px; }
