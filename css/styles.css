@@ -573,7 +573,7 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
 
 @media (max-width: 560px) {
   /* Hide Top 5 on phones */
-  .leaderboard th:nth-child(6), .leaderboard td:nth-child(6) {
+  .leaderboard th:nth-child(5), .leaderboard td:nth-child(5) {
     display: none;
   }
   .leaderboard td, .leaderboard th {

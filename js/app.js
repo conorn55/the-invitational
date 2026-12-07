@@ -102,7 +102,6 @@ function renderLeaderboard(players) {
     tr.innerHTML = `
       <td class="col-rank"><span class="rank-badge"><span>${rank}</span></span></td>
       <td class="player-name">${escapeHtml(p.name)}${nicknameHtml(p)}</td>
-      <td class="col-num">${p.gamesPlayed}</td>
       <td class="col-num">${p.wins}</td>
       <td class="col-num">${p.top3}</td>
       <td class="col-num">${p.top5}</td>
