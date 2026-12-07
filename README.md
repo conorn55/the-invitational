@@ -1,10 +1,10 @@
 # Poker Tournament Leaderboard
 
-A static leaderboard site for tracking your poker tournament season. No build step, no server — just HTML/CSS/JS plus one data file.
+A static leaderboard site for tracking your poker tournament season. No build step, no server — just HTML/CSS/JS plus a few data files.
 
 ## Updating results
 
-After each game, edit [`data/players.csv`](data/players.csv) in Excel, Numbers, Google Sheets or a text editor. Each row is one player:
+After each game, edit the current season's `players.csv` (for example [`data/winter-26/players.csv`](data/winter-26/players.csv)) in Excel, Numbers, Google Sheets or a text editor. Each row is one player:
 
 ```csv
 Name,Nickname,Games,Wins,Top 3,Top 5,Points
@@ -23,7 +23,7 @@ Save the file, then commit and push (see below) to update the live site.
 
 ## Updating the schedule
 
-The **Leaderboard** and **Schedule** tabs (top of the page) switch views; the one you're on is underlined gold, and the subtitle under the title changes to match. The schedule lists games from [`data/schedule.csv`](data/schedule.csv):
+The **Leaderboard** and **Schedule** tabs (top of the page) switch views; the one you're on is underlined gold, and the subtitle under the title changes to match. The schedule lists games from that season's `schedule.csv` (for example [`data/winter-26/schedule.csv`](data/winter-26/schedule.csv)):
 
 ```csv
 Game,Date,Location,Complete
@@ -34,6 +34,13 @@ Game,Date,Location,Complete
 - Set `Complete` to `Yes` once a game has happened — that row shows with a strikethrough instead of disappearing. Leave it `No` for games still to come.
 - The list shows exactly as many rows as the file has. Add as many games as you like — past about 8 rows it scrolls inside its own box instead of growing the page.
 - Add, edit or remove rows freely; keep the header row and filename.
+
+## Seasons
+
+The drop-down next to the tabs picks a season. Each season has its own folder in `data/` holding a `players.csv` and a `schedule.csv`, and is listed under `seasons` in [`data/config.json`](data/config.json).
+
+- To change which season the page opens on, set `currentSeason` to its `id` (for example `"summer-27"`).
+- To add a season, copy a season folder, reset its numbers, and add it to `seasons`.
 
 ## Changing the title and header stats
 
@@ -67,7 +74,7 @@ Edit [`data/config.json`](data/config.json) — no HTML editing needed:
 
 ## Viewing changes locally before publishing
 
-Because the page loads `players.csv` with `fetch`, double-clicking `index.html` won't work (browsers block that for local files). Run a tiny local server from this folder instead:
+Because the page loads its data files with `fetch`, double-clicking `index.html` won't work (browsers block that for local files). Run a tiny local server from this folder instead:
 
 ```bash
 python3 -m http.server 8000
@@ -82,7 +89,7 @@ Then open `http://localhost:8000` in your browser.
 3. Under **Build and deployment**, set **Source** to "Deploy from a branch", branch `main`, folder `/ (root)`.
 4. Save — GitHub will give you a URL like `https://<username>.github.io/<repo>/` within a minute or two.
 
-From then on, any push to `main` updates the live site automatically — so updating results is just: edit `players.csv`, commit, push.
+From then on, any push to `main` updates the live site automatically — so updating results is just: edit the season's `players.csv`, commit, push.
 
 GitHub takes a minute or two to publish after a push. New results then show on a normal refresh. Design changes (HTML, CSS or JavaScript) can take up to 10 minutes to appear because browsers keep a saved copy; use a hard refresh (`Cmd + Shift + R` on Mac, `Ctrl + F5` on Windows) or a private window to see them straight away.
 
@@ -95,6 +102,6 @@ On screens 560px wide or narrower (most phones), the Top 5 column is hidden to s
 - `index.html` — page markup
 - `css/styles.css` — all styling
 - `js/app.js` — loads the CSV and config, renders the table, handles the click-through detail panel
-- `data/players.csv` — the file you touch to update results
-- `data/config.json` — the file you touch to change the title and header stats
+- `data/<season>/players.csv` and `schedule.csv` — the files you touch to update results and games
+- `data/config.json` — the file you touch to change the title, seasons and header stats
 - `assets/` — images: `logo.png` (browser tab favicon), `background.png` (blurred page background) and `rank.png` (the four rank shields, cut out by position, so keep the shields in the same places if you replace it)

@@ -1,6 +1,4 @@
-const DATA_URL = 'data/players.csv';
 const CONFIG_URL = 'data/config.json';
-const SCHEDULE_URL = 'data/schedule.csv';
 
 // CSV header -> player field. Columns are matched by name, so their order doesn't matter.
 const CSV_COLUMNS = {
@@ -198,6 +196,27 @@ function renderSchedule(games) {
   `).join('');
 }
 
+// Each season keeps its own players.csv and schedule.csv in data/<season id>/
+async function loadSeason(id, config) {
+  const [playersRes, scheduleRes] = await Promise.all([
+    fetch(`data/${id}/players.csv`, { cache: 'no-cache' }),
+    fetch(`data/${id}/schedule.csv`, { cache: 'no-cache' }),
+  ]);
+  const raw = parsePlayersCsv(await playersRes.text());
+  const players = withDerived(raw).sort((a, b) => b.points - a.points);
+
+  renderHeaderStats(config, players);
+  renderLeaderboard(players);
+  renderSchedule(parseScheduleCsv(await scheduleRes.text()));
+}
+
+function renderSeasonSelect(config) {
+  const select = document.getElementById('seasonSelect');
+  select.innerHTML = config.seasons.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+  select.value = config.currentSeason;
+  select.addEventListener('change', () => loadSeason(select.value, config));
+}
+
 function showView(view) {
   document.getElementById('leaderboard').hidden = view !== 'leaderboard';
   document.querySelector('.hint').hidden = view !== 'leaderboard';
@@ -235,19 +254,12 @@ async function init() {
   });
 
   // no-cache: GitHub Pages lets browsers reuse JSON for 10 minutes, so results looked stale after a push
-  const [playersRes, configRes, scheduleRes] = await Promise.all([
-    fetch(DATA_URL, { cache: 'no-cache' }),
-    fetch(CONFIG_URL, { cache: 'no-cache' }),
-    fetch(SCHEDULE_URL, { cache: 'no-cache' }),
-  ]);
-  const raw = parsePlayersCsv(await playersRes.text());
+  const configRes = await fetch(CONFIG_URL, { cache: 'no-cache' });
   const config = await configRes.json();
-  const players = withDerived(raw).sort((a, b) => b.points - a.points);
 
   renderHeader(config);
-  renderHeaderStats(config, players);
-  renderLeaderboard(players);
-  renderSchedule(parseScheduleCsv(await scheduleRes.text()));
+  renderSeasonSelect(config);
+  await loadSeason(config.currentSeason, config);
 }
 
 init();

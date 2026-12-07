@@ -3,5 +3,10 @@
   "subtitle": "Season Leaderboard",
   "logoText": "♠",
   "logoImage": "assets/logo.png",
+  "currentSeason": "winter-26",
+  "seasons": [
+    { "id": "winter-26", "name": "Winter 26" },
+    { "id": "summer-27", "name": "Summer 27" }
+  ],
   "headerStats": []
 }
