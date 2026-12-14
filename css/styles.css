@@ -301,7 +301,7 @@ table.leaderboard {
   background: linear-gradient(180deg, #1a1f27, #11151b);
   text-align: center;
   font-family: var(--font-title);
-  font-size: 15px;
+  font-size: 18px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
   color: #e6e8ec;
@@ -310,17 +310,12 @@ table.leaderboard {
   height: clamp(44px, 6.5vh, 60px);
 }
 
-/* Bigger than the other headings so it holds its own beside the icons */
-.leaderboard thead .col-points { font-size: 18px; }
-
 .leaderboard .col-num, .leaderboard .col-rank {
   text-align: center;
 }
 
 .leaderboard .col-rank { width: 11%; }
 .leaderboard .col-name { width: 32%; }
-
-.leaderboard thead .col-name { color: #b9bec7; }
 
 .leaderboard .col-icon img {
   height: 38px;
@@ -614,8 +609,7 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
 /* Tablet widths: the one-line player name needs the room, so tighten cell padding */
 @media (max-width: 760px) {
   .leaderboard td, .leaderboard th { padding-left: 8px; padding-right: 8px; }
-  .leaderboard thead th { font-size: 13px; letter-spacing: 0.1em; }
-  .leaderboard thead .col-points { font-size: 16px; }
+  .leaderboard thead th { font-size: 16px; letter-spacing: 0.1em; }
   .leaderboard td.col-rank, .leaderboard td.player-name { padding-left: 12px; }
 }
 
@@ -636,8 +630,7 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
     height: 48px;
     font-size: 15px;
   }
-  .leaderboard thead th { font-size: 10px; letter-spacing: 0.1em; height: 44px; }
-  .leaderboard thead .col-points { font-size: 13px; }
+  .leaderboard thead th { font-size: 13px; letter-spacing: 0.1em; height: 44px; }
   .leaderboard td.player-name { font-size: 15px; padding-left: 8px; }
   .leaderboard td.points-val { font-size: 17px; }
   .leaderboard td.col-rank { padding-left: 6px; text-align: center; }
