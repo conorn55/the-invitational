@@ -13,6 +13,7 @@ Steve,The Joker,6,1,3,4,120
 ```
 
 - Add a new player by adding a new row. Keep the header row; its column order doesn't matter, but don't rename the headings.
+- `Last Champion` is optional: put `Yes` against last season's winner to show a small crown next to their name. Leave it blank for everyone else.
 - `Nickname` is optional; leave it blank for players without one. It shows in gold italics on the line under the name. Type it plainly (`The Joker`); the quote marks are added for you.
 - Save as CSV (not .xlsx or .numbers) and keep the filename `players.csv`.
 - Ranking is automatic — the page sorts everyone by `Points`, highest first, so you don't need to reorder the file yourself.

@@ -41,55 +41,19 @@
 
 <main class="board-wrap">
   <div class="board-card">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <defs>
-          <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f7dc8a"/>
-            <stop offset="0.55" stop-color="#d9a93f"/>
-            <stop offset="1" stop-color="#a8761f"/>
-          </linearGradient>
-        </defs>
-      </svg>
     <table class="leaderboard" id="leaderboard">
       <thead>
         <tr>
           <th class="col-rank">Rank</th>
           <th class="col-name">Player</th>
           <th class="col-num col-icon" title="Wins">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M6.5 3h11v5.5a5.5 5.5 0 0 1-11 0Z" fill="url(#goldGrad)"/>
-              <path d="M6.5 5H3.5v1.5a4 4 0 0 0 4 4M17.5 5h3v1.5a4 4 0 0 1-4 4" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M10.5 13.5h3v4h-3Z" fill="url(#goldGrad)"/>
-              <path d="M7.5 21a2.5 2.5 0 0 1 2.5-3.5h4a2.5 2.5 0 0 1 2.5 3.5Z" fill="url(#goldGrad)"/>
-              <text x="12" y="10.6" font-size="7" font-weight="800" text-anchor="middle" fill="#2a1e08" font-family="Montserrat, sans-serif">1</text>
-            </svg>
-            <span class="sr-only">Wins</span>
+            <img src="assets/icon-wins.png" alt="Wins">
           </th>
           <th class="col-num col-icon" title="Top 3 finishes">
-            <svg viewBox="0 0 30 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="1" y="11" width="9" height="12" fill="url(#goldGrad)"/>
-              <rect x="10.5" y="3" width="9" height="20" fill="url(#goldGrad)"/>
-              <rect x="20" y="13" width="9" height="10" fill="url(#goldGrad)"/>
-              <text x="5.5" y="20.5" font-size="7.5" font-weight="800" text-anchor="middle" fill="#2a1e08" font-family="Montserrat, sans-serif">2</text>
-              <text x="15" y="11" font-size="7.5" font-weight="800" text-anchor="middle" fill="#2a1e08" font-family="Montserrat, sans-serif">1</text>
-              <text x="24.5" y="21.5" font-size="7.5" font-weight="800" text-anchor="middle" fill="#2a1e08" font-family="Montserrat, sans-serif">3</text>
-            </svg>
-            <span class="sr-only">Top 3 finishes</span>
+            <img src="assets/icon-top3.png" alt="Top 3 finishes">
           </th>
           <th class="col-num col-icon" title="Top 5 finishes">
-            <svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <g id="laurel" fill="url(#goldGrad)">
-                <path d="M9.5 22C5 20.5 2.5 16 3.5 7" fill="none" stroke="#d9a93f" stroke-width="1" stroke-linecap="round"/>
-                <ellipse cx="6" cy="20" rx="1" ry="2.1" transform="rotate(-60 6 20)"/>
-                <ellipse cx="3.7" cy="16.4" rx="1" ry="2.1" transform="rotate(-30 3.7 16.4)"/>
-                <ellipse cx="2.9" cy="12.3" rx="1" ry="2.1" transform="rotate(-8 2.9 12.3)"/>
-                <ellipse cx="3.3" cy="8.2" rx="1" ry="2.1" transform="rotate(15 3.3 8.2)"/>
-              </g>
-              <use href="#laurel" transform="translate(36 0) scale(-1 1)"/>
-              <rect x="11" y="4" width="14" height="18" rx="2" fill="url(#goldGrad)"/>
-              <text x="18" y="17.5" font-size="12" font-weight="800" text-anchor="middle" fill="#2a1e08" font-family="Montserrat, sans-serif">5</text>
-            </svg>
-            <span class="sr-only">Top 5 finishes</span>
+            <img src="assets/icon-top5.png" alt="Top 5 finishes">
           </th>
           <th class="col-num col-points">Pts</th>
         </tr>

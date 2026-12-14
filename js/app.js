@@ -9,10 +9,14 @@ const CSV_COLUMNS = {
   'top 3': 'top3',
   'top 5': 'top5',
   'points': 'points',
+  'last champion': 'lastChampion',
 };
 
 // Replaces the number 1 once a season is marked complete in config.json
 const CHAMPION_BADGE = '<span class="rank-badge champion" role="img" aria-label="Champion" title="Champion"><span>C</span></span>';
+
+// Sits beside the name of whoever won the previous season (Last Champion = Yes in players.csv)
+const CROWN = '<img class="crown" src="assets/crown-small.png" alt="Defending champion" title="Defending champion">';
 
 // Splits one CSV line. Quotes are only special at the start of a field, so both
 // Excel-style "Steve ""The Joker""" and hand-typed Steve "The Joker" work.
@@ -49,7 +53,7 @@ function parsePlayersCsv(text) {
     splitCsvLine(line).forEach((value, i) => {
       const field = headers[i];
       if (!field) return;
-      player[field] = field === 'name' || field === 'nickname' ? value : Number(value) || 0;
+      player[field] = ['name', 'nickname', 'lastChampion'].includes(field) ? value : Number(value) || 0;
     });
     return player;
   });
@@ -98,18 +102,19 @@ function renderLeaderboard(players, seasonComplete) {
   players.forEach((p, i) => {
     const rank = i + 1;
     const champion = seasonComplete && rank === 1;
+    const crown = p.lastChampion?.toLowerCase() === 'yes' ? CROWN : '';
     const tr = document.createElement('tr');
     tr.dataset.rank = rank;
     tr.style.animationDelay = `${i * 45}ms`;
     tr.innerHTML = `
       <td class="col-rank">${champion ? CHAMPION_BADGE : `<span class="rank-badge"><span>${rank}</span></span>`}</td>
-      <td class="player-name">${escapeHtml(p.name)}${nicknameHtml(p)}</td>
+      <td class="player-name">${escapeHtml(p.name)}${crown}${nicknameHtml(p)}</td>
       <td class="col-num">${p.wins}</td>
       <td class="col-num">${p.top3}</td>
       <td class="col-num">${p.top5}</td>
       <td class="col-num points-val">${p.points.toLocaleString('en-AU')}</td>
     `;
-    tr.addEventListener('click', () => openDetail(p, rank, players.length, champion));
+    tr.addEventListener('click', () => openDetail(p, rank, players.length, champion, crown));
     tbody.appendChild(tr);
   });
 }
@@ -122,13 +127,13 @@ function pct(n) {
   return Math.round(n * 100);
 }
 
-function openDetail(p, rank, totalPlayers, champion) {
+function openDetail(p, rank, totalPlayers, champion, crown) {
   const content = document.getElementById('detailContent');
   content.innerHTML = `
     <div class="detail-header">
       ${champion ? CHAMPION_BADGE : `<div class="detail-rank">${rank}</div>`}
       <div>
-        <p class="detail-name">${escapeHtml(p.name)}${nicknameHtml(p)}</p>
+        <p class="detail-name">${escapeHtml(p.name)}${crown}${nicknameHtml(p)}</p>
         <p class="detail-sub">${champion ? 'Season Champion' : `Rank ${rank} of ${totalPlayers}`}</p>
       </div>
     </div>

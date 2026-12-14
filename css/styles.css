@@ -319,22 +319,12 @@ table.leaderboard {
 
 .leaderboard thead .col-name { color: #b9bec7; }
 
-.leaderboard .col-icon svg {
-  width: 40px;
-  height: 32px;
-  /* Header letter-spacing would add trailing space after the icon digits and push them left */
-  letter-spacing: 0;
+.leaderboard .col-icon img {
+  height: 38px;
+  filter: saturate(0.85);
   vertical-align: middle;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
+  /* The images have a dark background; lighten drops it into the header colour */
+  mix-blend-mode: lighten;
 }
 
 .leaderboard tbody tr {
@@ -429,6 +419,15 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
   font-size: clamp(17px, 2.6vh, 24px);
   padding-left: 20px;
   line-height: 1.15;
+}
+
+/* Sized in em so it follows the name and never makes the row taller.
+   The image has a dark background; lighten drops it into the row colour. */
+.crown {
+  height: 0.75em;
+  margin-left: 10px;
+  vertical-align: -0.1em;
+  mix-blend-mode: lighten;
 }
 
 .nickname {
@@ -637,7 +636,7 @@ tr[data-rank="3"] .rank-badge { --x: 798; }
   .leaderboard td.player-name { font-size: 15px; padding-left: 8px; }
   .leaderboard td.points-val { font-size: 17px; }
   .leaderboard td.col-rank { padding-left: 6px; text-align: center; }
-  .leaderboard .col-icon svg { width: 28px; height: 24px; }
+  .leaderboard .col-icon img { height: 23px; }
   .rank-badge { --w: 42px; }
   .board-wrap { padding: 0 12px; }
   .board-card { padding: 0 4px; }
